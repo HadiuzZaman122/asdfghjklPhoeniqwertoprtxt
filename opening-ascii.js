@@ -242,17 +242,18 @@
 
   function getOrCreateColorIdx(r, g, b, lum, tone) {
     // Warm, luminous RGB preservation with controlled gamma shadow lifting and soft highlight shoulder
+    const isMobView = vw < 900;
     const avg = (r + g + b) / 3;
-    const satBoost = 1.12;
+    const satBoost = isMobView ? 1.16 : 1.12;
     const sr = clamp(avg + (r - avg) * satBoost, 0, 255);
     const sg = clamp(avg + (g - avg) * satBoost, 0, 255);
     const sb = clamp(avg + (b - avg) * satBoost, 0, 255);
 
-    const safeLum = Math.max(lum, 0.025);
-    const gammaLum = Math.pow(safeLum, 0.60);
-    const targetLum = clamp(gammaLum * 1.16, 0.08, 1.0);
-    const lumRatio = clamp(targetLum / safeLum, 1.04, 3.10);
-    const shadowFloor = 24 * (1 - clamp(lum * 2.1, 0, 1));
+    const safeLum = Math.max(lum, isMobView ? 0.032 : 0.025);
+    const gammaLum = Math.pow(safeLum, isMobView ? 0.50 : 0.60);
+    const targetLum = clamp(gammaLum * (isMobView ? 1.24 : 1.16), isMobView ? 0.14 : 0.08, 1.0);
+    const lumRatio = clamp(targetLum / safeLum, isMobView ? 1.10 : 1.04, isMobView ? 3.60 : 3.10);
+    const shadowFloor = (isMobView ? 38 : 24) * (1 - clamp(lum * 2.0, 0, 1));
 
     // Soft highlight shoulder keeps brighter facial regions & white garments luminous without clipping
     const softCompress = (val, warmBias) => {
@@ -273,14 +274,22 @@
     }
 
     // Lifted visibility floor keeps eyes, hair & shadows clearly distinguishable against #000000
-    const alpha = clamp(0.58 + Math.pow(tone, 0.60) * 0.42, 0.58, 1.0);
+    const alpha = isMobView
+      ? clamp(0.76 + Math.pow(tone, 0.50) * 0.24, 0.76, 1.0)
+      : clamp(0.58 + Math.pow(tone, 0.60) * 0.42, 0.58, 1.0);
     return { cIdx, alpha };
+  }
+
+  function isPinchZoomActive() {
+    const vvp = typeof window !== 'undefined' ? window.visualViewport : null;
+    return Boolean(vvp && typeof vvp.scale === 'number' && Math.abs(vvp.scale - 1) > 0.04);
   }
 
   function getViewportSize() {
     const vvp = typeof window !== 'undefined' ? window.visualViewport : null;
-    const w = (vvp && vvp.width) || window.innerWidth || document.documentElement.clientWidth || 375;
-    const h = (vvp && vvp.height) || window.innerHeight || document.documentElement.clientHeight || 667;
+    const useVvp = vvp && !isPinchZoomActive();
+    const w = (useVvp && vvp.width) || window.innerWidth || document.documentElement.clientWidth || 375;
+    const h = (useVvp && vvp.height) || window.innerHeight || document.documentElement.clientHeight || 667;
     return { w: Math.round(w), h: Math.round(h) };
   }
 
@@ -289,12 +298,56 @@
     vw = vp.w;
     vh = vp.h;
     const isMob = vw < 768;
-    dpr = Math.min(window.devicePixelRatio || 1, isMob ? 1.5 : 2);
+    const isPortrait = vw <= vh;
+    const isPortraitFlow = isPortrait && vw <= 1024;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let compW, compH, compX, compY, gap, canvasH;
+
+    if (!isPortrait) {
+      // Full-screen edge-to-edge 100vw x 100vh on desktop, laptop & landscape screens
+      compX = 0;
+      compY = 0;
+      compW = vw;
+      compH = vh;
+      gap = vw < 768 ? 2 : (vw < 1024 ? 4 : 2);
+      canvasH = vh;
+    } else {
+      // Portrait mobile & tablet: substantially larger centered 2x2 composition with balanced black margins
+      const sidePad = Math.round(clamp(vw * 0.032, 10, 28));
+      compW = Math.max(240, vw - sidePad * 2);
+      gap = vw < 420 ? 6 : (vw < 768 ? 8 : 10);
+
+      const targetAspect = vw < 600 ? 1.12 : 1.18;
+      const desiredH = Math.round(compW / targetAspect);
+      compH = isPortraitFlow
+        ? Math.round(clamp(desiredH, 236, Math.max(248, vh - 120)))
+        : Math.round(compW / (16 / 9));
+
+      const btnSpace = isPortraitFlow ? 76 : 0;
+      compX = Math.round((vw - compW) * 0.5);
+      compY = Math.max(isPortraitFlow ? 18 : 0, Math.round((vh - (compH + btnSpace)) * 0.46));
+
+      const continueTop = Math.round(compY + compH + 22);
+      canvasH = isPortraitFlow ? Math.max(vh, continueTop + 82) : vh;
+
+      if (continueBtn && isPortraitFlow) {
+        continueBtn.style.setProperty('--continue-top', continueTop + 'px');
+      }
+    }
+
+    const pageEl = canvas ? canvas.closest('.opening-ascii-page') : null;
+    if (pageEl) {
+      pageEl.classList.toggle('opening-ascii-portrait-flow', isPortraitFlow);
+    }
+    if (continueBtn && !isPortraitFlow) {
+      continueBtn.style.removeProperty('--continue-top');
+    }
 
     canvas.width = Math.round(vw * dpr);
-    canvas.height = Math.round(vh * dpr);
+    canvas.height = Math.round(canvasH * dpr);
     canvas.style.width = vw + 'px';
-    canvas.style.height = vh + 'px';
+    canvas.style.height = canvasH + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     if (!landedCanvas) {
@@ -302,14 +355,14 @@
       landedCtx = landedCanvas.getContext('2d', { alpha: false });
     }
     landedCanvas.width = Math.round(vw * dpr);
-    landedCanvas.height = Math.round(vh * dpr);
+    landedCanvas.height = Math.round(canvasH * dpr);
     landedCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     landedCtx.fillStyle = '#000000';
-    landedCtx.fillRect(0, 0, vw, vh);
+    landedCtx.fillRect(0, 0, vw, canvasH);
 
     const glowScale = 0.28;
     const gw = Math.max(64, Math.round(vw * glowScale));
-    const gh = Math.max(64, Math.round(vh * glowScale));
+    const gh = Math.max(64, Math.round(canvasH * glowScale));
     if (!glowCanvas) {
       glowCanvas = document.createElement('canvas');
       glowCtx = glowCanvas.getContext('2d');
@@ -317,26 +370,7 @@
     glowCanvas.width = gw;
     glowCanvas.height = gh;
 
-    const aspect = 16 / 9;
-    const isLandscape = vw > vh;
-    let compW, compH, compX, compY;
-
-    if (isLandscape) {
-      // Full-screen edge-to-edge 100vw x 100vh on desktop, laptop & mobile landscape
-      compX = 0;
-      compY = 0;
-      compW = vw;
-      compH = vh;
-    } else {
-      // Portrait mobile: full 100vw width preserving 16:9 photo proportions without distortion
-      compW = vw;
-      compH = compW / aspect;
-      compX = 0;
-      compY = Math.max(0, (vh - compH) * 0.45);
-    }
-    const gap = isMob ? 1 : 2;
-
-    compBox = { x: compX, y: compY, w: compW, h: compH, gap };
+    compBox = { x: compX, y: compY, w: compW, h: compH, gap, canvasH };
 
     const quadW = (compW - gap) * 0.5;
     const quadH = (compH - gap) * 0.5;
@@ -383,22 +417,23 @@
 
   function buildMessageMaskData() {
     const { x: compX, y: compY, w: compW, h: compH } = compBox;
-    const isCompactPortrait = compH < 300;
+    const isPortraitMob = vw <= vh && vw <= 1024;
+    const isCompactPortrait = compH < 270;
     const isShortLandscape = vw > vh && vh < 520;
 
     // Integrate message inside the lower portion of the 2x2 composition (clear of all 4 faces)
     const boxW = isShortLandscape
       ? Math.round(compW * 0.64)
-      : Math.round(clamp(compW * 0.68, 240, 960));
+      : (isPortraitMob ? Math.round(compW * 0.90) : Math.round(clamp(compW * 0.68, 240, 960)));
     const boxH = isCompactPortrait
-      ? 68
-      : Math.round(clamp(compH * 0.145, 58, 124));
+      ? 56
+      : (isPortraitMob ? Math.round(clamp(compH * 0.165, 48, 86)) : Math.round(clamp(compH * 0.145, 58, 124)));
     const boxX = isShortLandscape
       ? Math.max(12, Math.round((compW - boxW) * 0.36))
       : compX + (compW - boxW) * 0.5;
     const boxY = isCompactPortrait
-      ? compY + compH - Math.round(boxH * 0.45)
-      : compY + compH * 0.835;
+      ? compY + compH - Math.round(boxH * 0.52)
+      : (isPortraitMob ? compY + compH - Math.round(boxH * 0.94) : compY + compH * 0.835);
 
     const lines = getMessageLines(boxW);
 
@@ -444,10 +479,16 @@
     });
 
     const maskData = mCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height).data;
-    const stepX = clamp(fontSize / 13.5, 1.75, 2.60);
-    const stepY = clamp(stepX * 1.15, 2.0, 3.0);
+    const stepX = vw < 900
+      ? clamp(fontSize / 10.5, 2.35, 3.15)
+      : clamp(fontSize / 13.5, 1.75, 2.60);
+    const stepY = vw < 900
+      ? clamp(stepX * 1.12, 2.65, 3.55)
+      : clamp(stepX * 1.15, 2.0, 3.0);
 
-    const microFontPx = clamp(stepY * 1.18, 2.3, 3.7);
+    const microFontPx = vw < 900
+      ? clamp(stepY * 1.24, 3.05, 4.25)
+      : clamp(stepY * 1.18, 2.3, 3.7);
     messageFontPx = microFontPx;
     messageFont2x = `700 ${(microFontPx * 2).toFixed(1)}px ${MONO_FONT_STACK}`;
 
@@ -569,26 +610,33 @@
   }
 
   function computeAdaptiveGridCounts(quadW, quadH) {
-    // Finer sampling grid with noticeably smaller, tighter characters for sharp facial & texture detail
-    // Adapted slightly on very low-core devices while prioritizing image clarity
+    // Finer sampling grid on desktop, larger responsive glyph sizing for crisp mobile readability
     const cores = (typeof navigator !== 'undefined' && navigator.hardwareConcurrency) ? navigator.hardwareConcurrency : 4;
     const deviceScale = cores <= 2 ? 1.12 : 1.0;
+    const isMobView = vw < 900;
 
-    let targetCellW;
+    let qCols;
     if (quadW >= 780) {
-      targetCellW = clamp(quadW / 298, 2.75, 3.25) * deviceScale;
+      const targetCellW = clamp(quadW / 298, 2.75, 3.25) * deviceScale;
+      qCols = Math.max(88, Math.round(quadW / targetCellW));
     } else if (quadW >= 560) {
-      targetCellW = clamp(quadW / 256, 2.50, 2.90) * deviceScale;
-    } else if (quadW >= 360) {
-      targetCellW = clamp(quadW / 195, 2.28, 2.70) * deviceScale;
+      const targetCellW = clamp(quadW / 256, 2.50, 2.90) * deviceScale;
+      qCols = Math.max(88, Math.round(quadW / targetCellW));
+    } else if (quadW >= 420 && !isMobView) {
+      const targetCellW = clamp(quadW / 195, 2.28, 2.70) * deviceScale;
+      qCols = Math.max(88, Math.round(quadW / targetCellW));
+    } else if (quadW >= 230) {
+      const targetCellW = clamp(quadW / 82, 3.15, 4.05) * deviceScale;
+      qCols = clamp(Math.round(quadW / targetCellW), 58, 96);
     } else {
-      targetCellW = clamp(quadW / 106, 1.85, 2.25) * deviceScale;
+      // Portrait mobile phones (320px-459px): readable ~48-60 char columns per quadrant
+      const targetCellW = clamp(quadW / 54, 2.95, 3.65) * deviceScale;
+      qCols = clamp(Math.round(quadW / targetCellW), 44, 62);
     }
 
-    const qCols = Math.max(88, Math.round(quadW / targetCellW));
     const cellW = quadW / qCols;
-    const cellH = cellW * 1.12; // Tighter vertical spacing matching smaller glyph height
-    const qRows = Math.max(42, Math.round(quadH / cellH));
+    const cellH = cellW * (isMobView ? 1.07 : 1.12);
+    const qRows = Math.max(isMobView ? 34 : 42, Math.round(quadH / cellH));
 
     return {
       qCols,
@@ -646,9 +694,13 @@
     const { qCols, qRows, cellW, cellH } = grid;
     cellMetrics = { w: cellW, h: cellH };
 
-    // Smaller, denser crisp glyphs (rasterized via 0.5x canvas scale from 2x font)
-    const fontPx = Math.max(2.1, cellH * 1.04);
-    photoFont2x = `500 ${(fontPx * 2).toFixed(1)}px ${MONO_FONT_STACK}`;
+    // Readable crisp glyphs scaled to viewport (larger weight & sizing on mobile)
+    const isMobView = vw < 900;
+    const fontPx = isMobView
+      ? Math.max(3.35, cellH * 1.12)
+      : Math.max(2.1, cellH * 1.04);
+    const photoWeight = isMobView ? '600' : '500';
+    photoFont2x = `${photoWeight} ${(fontPx * 2).toFixed(1)}px ${MONO_FONT_STACK}`;
 
     const sub = 2; // 2x2 pixel sampling recalculated directly from new qCols x qRows grid
     const sampleCanvas = document.createElement('canvas');
@@ -681,7 +733,7 @@
     shrinkMsgFonts2x = new Array(SHRINK_BUCKETS);
     for (let b = 0; b < SHRINK_BUCKETS; b++) {
       const sc = MIN_FLYER_SCALE + (b / (SHRINK_BUCKETS - 1)) * (MAX_FLYER_SCALE - MIN_FLYER_SCALE);
-      shrinkPhotoFonts2x[b] = `500 ${(fontPx * 2 * sc).toFixed(1)}px ${MONO_FONT_STACK}`;
+      shrinkPhotoFonts2x[b] = `${photoWeight} ${(fontPx * 2 * sc).toFixed(1)}px ${MONO_FONT_STACK}`;
       shrinkMsgFonts2x[b] = `700 ${(messageFontPx * 2 * sc).toFixed(1)}px ${MONO_FONT_STACK}`;
     }
 
@@ -766,7 +818,7 @@
           ) * 0.25;
           const detailBoost = (lum - avgNeighbor) * 0.24;
           const baseLum = clamp(lum + detailBoost, 0, 1);
-          const tone = clamp(Math.pow(baseLum, 0.66), 0.04, 1.0);
+          const tone = clamp(Math.pow(baseLum, vw < 900 ? 0.56 : 0.66), 0.04, 1.0);
 
           const charIdx = pickCharIdxForPixel(tone, gx, gy, edgeMag, c + q * 31, r + q * 19);
           const colInfo = getOrCreateColorIdx(sr, sg, sb, baseLum, tone);
@@ -882,7 +934,7 @@
     landedCtx.globalCompositeOperation = 'source-over';
     landedCtx.globalAlpha = 1;
     landedCtx.fillStyle = '#000000';
-    landedCtx.fillRect(0, 0, vw, vh);
+    landedCtx.fillRect(0, 0, vw, (compBox && compBox.canvasH) || vh);
 
     buildAmbientScatterPool(vw < 768 ? 140 : 220);
     targetsBuilt = true;
@@ -1015,10 +1067,11 @@
     lastFrameMs = nowMs;
     const elapsed = (nowMs - startTimeMs) / 1000;
 
+    const ch = (compBox && compBox.canvasH) || vh;
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
     ctx.fillStyle = '#000000';
-    ctx.fillRect(0, 0, vw, vh);
+    ctx.fillRect(0, 0, vw, ch);
 
     const phase1Duration = phase2StartElapsed;
     const formationDuration = reducedMotion ? 1.8 : 4.95;
@@ -1060,7 +1113,7 @@
 
       if (formationElapsed > 0) {
         stampLandingBatch(scaledFormElapsed);
-        ctx.drawImage(landedCanvas, 0, 0, vw, vh);
+        ctx.drawImage(landedCanvas, 0, 0, vw, ch);
       }
 
       for (let b = 0; b < SHRINK_BUCKETS; b++) {
@@ -1165,7 +1218,7 @@
       const cy = compBox.y + compBox.h * 0.5;
 
       ctx.globalAlpha = 1;
-      ctx.drawImage(landedCanvas, 0, 0, vw, vh);
+      ctx.drawImage(landedCanvas, 0, 0, vw, ch);
 
       updateAndDrawDisplacedParticles(1, cx, cy);
 
@@ -1179,7 +1232,7 @@
         ctx.globalCompositeOperation = 'lighter';
         ctx.globalAlpha = 0.16;
         ctx.imageSmoothingEnabled = true;
-        ctx.drawImage(glowCanvas, 0, 0, vw, vh);
+        ctx.drawImage(glowCanvas, 0, 0, vw, ch);
         ctx.restore();
       }
     }
@@ -1344,16 +1397,25 @@
     }, { passive: true });
 
     canvas.addEventListener('touchstart', (e) => {
-      if (e.touches && e.touches.length > 0) {
+      // Leave multi-touch gestures (pinch-to-zoom) completely unhindered
+      if (!e.touches || e.touches.length !== 1) {
         pointer.active = false;
-        updatePointerPos(e.touches[0].clientX, e.touches[0].clientY, performance.now());
+        pointer.vx = 0;
+        pointer.vy = 0;
+        return;
       }
+      pointer.active = false;
+      updatePointerPos(e.touches[0].clientX, e.touches[0].clientY, performance.now());
     }, { passive: true });
 
     canvas.addEventListener('touchmove', (e) => {
-      if (e.touches && e.touches.length > 0) {
-        updatePointerPos(e.touches[0].clientX, e.touches[0].clientY, performance.now());
+      if (!e.touches || e.touches.length !== 1) {
+        pointer.active = false;
+        pointer.vx = 0;
+        pointer.vy = 0;
+        return;
       }
+      updatePointerPos(e.touches[0].clientX, e.touches[0].clientY, performance.now());
     }, { passive: true });
 
     canvas.addEventListener('touchend', () => {
@@ -1368,9 +1430,10 @@
   }
 
   function handleResize() {
-    if (!isActive || !canvas) return;
+    if (!isActive || !canvas || isPinchZoomActive()) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
+      if (!isActive || !canvas || isPinchZoomActive()) return;
       const vp = getViewportSize();
       const nw = vp.w;
       const nh = vp.h;

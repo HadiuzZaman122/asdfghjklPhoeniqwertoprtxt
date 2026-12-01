@@ -4796,7 +4796,7 @@ html.opening-ascii-active .journey-nav-widget {
   height: 100%;
   margin: 0;
   padding: 0;
-  touch-action: none;
+  touch-action: pan-x pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -4857,14 +4857,53 @@ html.opening-ascii-active .journey-nav-widget {
 }
 
 @media (max-width: 1024px) {
+  html.opening-ascii-active,
+  html.opening-ascii-active body,
+  html.opening-ascii-active .story-app-container {
+    height: auto !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+
+  .story-page.opening-ascii-page {
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: block;
+  }
+
+  .opening-ascii-canvas {
+    height: auto;
+  }
+
   .opening-ascii-continue {
     bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 20px));
     min-height: 46px;
-    padding: 0.6rem 1.55rem;
+    padding: 0.62rem 1.65rem;
     font-size: 0.98rem;
-    border-color: rgba(255, 232, 220, 0.48);
-    background: rgba(10, 10, 10, 0.86);
+    border-color: rgba(255, 232, 220, 0.5);
+    background: rgba(10, 10, 10, 0.88);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  }
+
+  .story-page.opening-ascii-page.opening-ascii-portrait-flow .opening-ascii-continue {
+    position: absolute;
+    left: 50%;
+    top: var(--continue-top, 74%);
+    bottom: auto;
+    transform: translate(-50%, 8px);
+    min-height: 48px;
+    padding: 0.68rem 1.9rem;
+    font-size: 1.02rem;
+    letter-spacing: 0.14em;
+  }
+
+  .story-page.opening-ascii-page.opening-ascii-portrait-flow.active .opening-ascii-continue.visible {
+    transform: translate(-50%, 0);
   }
 }
 
