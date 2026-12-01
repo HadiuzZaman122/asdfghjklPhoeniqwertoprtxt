@@ -119,6 +119,7 @@
   let lastFrameMs = 0;
   let phase2StartElapsed = 1.25;
   let resizeTimer = null;
+  let revealFallbackTimer = null;
   let lastBuiltWidth = 0;
   let lastBuiltHeight = 0;
 
@@ -276,9 +277,17 @@
     return { cIdx, alpha };
   }
 
+  function getViewportSize() {
+    const vvp = typeof window !== 'undefined' ? window.visualViewport : null;
+    const w = (vvp && vvp.width) || window.innerWidth || document.documentElement.clientWidth || 375;
+    const h = (vvp && vvp.height) || window.innerHeight || document.documentElement.clientHeight || 667;
+    return { w: Math.round(w), h: Math.round(h) };
+  }
+
   function computeArtworkLayout() {
-    vw = window.innerWidth || document.documentElement.clientWidth || 375;
-    vh = window.innerHeight || document.documentElement.clientHeight || 667;
+    const vp = getViewportSize();
+    vw = vp.w;
+    vh = vp.h;
     const isMob = vw < 768;
     dpr = Math.min(window.devicePixelRatio || 1, isMob ? 1.5 : 2);
 
@@ -1024,6 +1033,7 @@
     if (!isFormed && elapsed >= formationEnd) {
       flushAllToLanded();
       isFormed = true;
+      clearTimeout(revealFallbackTimer);
       if (continueBtn) {
         continueBtn.classList.add('visible');
       }
@@ -1361,10 +1371,11 @@
     if (!isActive || !canvas) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      const nw = window.innerWidth;
-      const nh = window.innerHeight;
+      const vp = getViewportSize();
+      const nw = vp.w;
+      const nh = vp.h;
       const isMob = nw < 768;
-      if (isMob && Math.abs(nw - lastBuiltWidth) < 3 && Math.abs(nh - lastBuiltHeight) < 45) {
+      if (isMob && Math.abs(nw - lastBuiltWidth) < 3 && Math.abs(nh - lastBuiltHeight) < 85) {
         return;
       }
       if (nw === lastBuiltWidth && nh === lastBuiltHeight) {
@@ -1418,14 +1429,28 @@
 
       img.onload = () => markLoaded(img);
       img.onerror = () => {
-        if (typeof window.resolveSupabasePhotoUrl === 'function') {
-          const remote = window.resolveSupabasePhotoUrl(srcPath);
-          if (remote && remote !== srcPath) {
-            const fallbackImg = new Image();
-            fallbackImg.crossOrigin = 'anonymous';
-            fallbackImg.onload = () => markLoaded(fallbackImg);
-            fallbackImg.src = remote;
+        const tryRemoteFallback = () => {
+          if (typeof window.resolveSupabasePhotoUrl === 'function') {
+            const remote = window.resolveSupabasePhotoUrl(srcPath);
+            if (remote && remote !== srcPath) {
+              const fallbackImg = new Image();
+              fallbackImg.crossOrigin = 'anonymous';
+              fallbackImg.onload = () => markLoaded(fallbackImg);
+              fallbackImg.onerror = () => {
+                if (continueBtn) continueBtn.classList.add('visible');
+              };
+              fallbackImg.src = remote;
+              return;
+            }
           }
+          // Never strand the user without the Continue button if a quadrant asset fails to load
+          if (continueBtn) continueBtn.classList.add('visible');
+        };
+
+        if (typeof window.loadSupabasePhotos === 'function') {
+          window.loadSupabasePhotos().then(tryRemoteFallback, tryRemoteFallback);
+        } else {
+          tryRemoteFallback();
         }
       };
 
@@ -1455,6 +1480,10 @@
 
     bindPointerEvents();
     window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('orientationchange', handleResize, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', handleResize, { passive: true });
+    }
     document.addEventListener('visibilitychange', () => {
       isTabVisible = !document.hidden;
       if (isTabVisible) {
@@ -1470,6 +1499,7 @@
     if (!canvas) return;
 
     isActive = true;
+    clearTimeout(revealFallbackTimer);
     if (replay || !startTimeMs) {
       isFormed = false;
       startTimeMs = 0;
@@ -1478,6 +1508,19 @@
       if (imagesReady && fontReady) {
         buildTargetParticles();
       }
+    } else if (isFormed && continueBtn) {
+      continueBtn.classList.add('visible');
+    }
+
+    // Failsafe guarantee: even on slow cellular networks or constrained Android WebViews,
+    // never leave the visitor stranded without a visible, tappable Continue button.
+    if (!isFormed) {
+      const safetyDelayMs = reducedMotion ? 2600 : 6600;
+      revealFallbackTimer = setTimeout(() => {
+        if (isActive && continueBtn) {
+          continueBtn.classList.add('visible');
+        }
+      }, safetyDelayMs);
     }
 
     if (!rafId) {
@@ -1488,6 +1531,7 @@
 
   function pause() {
     isActive = false;
+    clearTimeout(revealFallbackTimer);
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = null;
