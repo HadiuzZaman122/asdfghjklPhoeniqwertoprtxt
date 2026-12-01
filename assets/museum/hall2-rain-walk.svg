@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#362333"/>
+      <stop offset="100%" stop-color="#6b3648"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#fff7e2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="12" r="0.9" fill="#000000" opacity="0.04"/>
+      <circle cx="29" cy="27" r="0.8" fill="#ffffff" opacity="0.04"/>
+      <circle cx="19" cy="34" r="0.7" fill="#000000" opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect width="800" height="600" fill="url(#grain)"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#c8a252" stroke-width="3" opacity="0.85"/>
+  <rect x="34" y="34" width="732" height="532" fill="none" stroke="#c8a252" stroke-width="1" opacity="0.5"/>
+  
+    <rect x="85" y="72" width="630" height="390" fill="#2b1e29"/>
+    <ellipse cx="400" cy="410" rx="280" ry="44" fill="#d9a866" opacity="0.35"/>
+    <line x1="250" y1="130" x2="250" y2="395" stroke="#181218" stroke-width="8"/>
+    <circle cx="250" cy="128" r="22" fill="#ffe19e" opacity="0.9"/>
+    <circle cx="250" cy="128" r="56" fill="#ffca70" opacity="0.24"/>
+    <path d="M350 245 Q410 175 470 245 Z" fill="#8e2c3c" stroke="#f1c789" stroke-width="2"/>
+    <line x1="410" y1="210" x2="410" y2="310" stroke="#d4af5e" stroke-width="3"/>
+    <g stroke="#f0d9c8" stroke-width="1.2" opacity="0.32">
+      <line x1="160" y1="90" x2="145" y2="170"/><line x1="330" y1="110" x2="315" y2="195"/>
+      <line x1="540" y1="95" x2="525" y2="180"/><line x1="620" y1="145" x2="605" y2="230"/>
+      <line x1="470" y1="265" x2="455" y2="355"/><line x1="195" y1="250" x2="180" y2="340"/>
+    </g>
+  
+  <g transform="translate(400, 526)">
+    <rect x="-210" y="-26" width="420" height="44" rx="4" fill="#17120e" fill-opacity="0.72" stroke="#c8a252" stroke-width="1"/>
+    <text x="0" y="-7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#f7ebd2" letter-spacing="2">EVENING ON THE PROMENADE</text>
+    <text x="0" y="12" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#c8a252" letter-spacing="3">GALLERY OF MOMENTS · OIL I</text>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#efe4cd"/>
+      <stop offset="100%" stop-color="#c7b084"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#fff7e2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="12" r="0.9" fill="#000000" opacity="0.04"/>
+      <circle cx="29" cy="27" r="0.8" fill="#ffffff" opacity="0.04"/>
+      <circle cx="19" cy="34" r="0.7" fill="#000000" opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect width="800" height="600" fill="url(#grain)"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#c8a252" stroke-width="3" opacity="0.85"/>
+  <rect x="34" y="34" width="732" height="532" fill="none" stroke="#c8a252" stroke-width="1" opacity="0.5"/>
+  
+    <rect x="135" y="110" width="530" height="330" fill="#fbf3df" stroke="#8d6c3e" stroke-width="3"/>
+    <line x1="185" y1="275" x2="615" y2="275" stroke="#8d6c3e" stroke-width="4"/>
+    <circle cx="220" cy="275" r="14" fill="#b48a3e"/><circle cx="340" cy="275" r="14" fill="#8f2d38"/>
+    <circle cx="460" cy="275" r="14" fill="#4a6c50"/><circle cx="580" cy="275" r="14" fill="#d5af61"/>
+    <text x="220" y="235" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#593f24">CHAPTER I</text>
+    <text x="340" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#593f24">CHAPTER II</text>
+    <text x="460" y="235" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#593f24">CHAPTER III</text>
+    <text x="580" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#593f24">CHAPTER IV</text>
+  
+  <g transform="translate(400, 526)">
+    <rect x="-210" y="-26" width="420" height="44" rx="4" fill="#17120e" fill-opacity="0.72" stroke="#c8a252" stroke-width="1"/>
+    <text x="0" y="-7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#f7ebd2" letter-spacing="2">CHRONICLE OF SEASONS</text>
+    <text x="0" y="12" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#c8a252" letter-spacing="3">TIMELINE GALLERY · ARCHIVE III</text>
+  </g>
+</svg>

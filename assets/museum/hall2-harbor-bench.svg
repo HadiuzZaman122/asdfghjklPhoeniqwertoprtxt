@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#66303c"/>
+      <stop offset="100%" stop-color="#2b1822"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#fff7e2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="12" r="0.9" fill="#000000" opacity="0.04"/>
+      <circle cx="29" cy="27" r="0.8" fill="#ffffff" opacity="0.04"/>
+      <circle cx="19" cy="34" r="0.7" fill="#000000" opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect width="800" height="600" fill="url(#grain)"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#c8a252" stroke-width="3" opacity="0.85"/>
+  <rect x="34" y="34" width="732" height="532" fill="none" stroke="#c8a252" stroke-width="1" opacity="0.5"/>
+  
+    <rect x="75" y="75" width="650" height="235" fill="#d98762" opacity="0.78"/>
+    <circle cx="400" cy="260" r="68" fill="#ffe194" opacity="0.9"/>
+    <rect x="75" y="305" width="650" height="165" fill="#23374d"/>
+    <path d="M330 330 Q400 330 470 330 M355 360 Q400 360 445 360 M375 390 Q400 390 425 390" stroke="#ffd88d" stroke-width="4" opacity="0.7" stroke-linecap="round"/>
+    <rect x="175" y="340" width="120" height="12" fill="#3b2119"/>
+    <rect x="190" y="352" width="10" height="36" fill="#281611"/><rect x="270" y="352" width="10" height="36" fill="#281611"/>
+    <path d="M535 285 L595 285 L575 215 Z" fill="#fbf3e1" opacity="0.85"/>
+    <path d="M525 288 L605 288 L592 304 L538 304 Z" fill="#462b21"/>
+  
+  <g transform="translate(400, 526)">
+    <rect x="-210" y="-26" width="420" height="44" rx="4" fill="#17120e" fill-opacity="0.72" stroke="#c8a252" stroke-width="1"/>
+    <text x="0" y="-7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#f7ebd2" letter-spacing="2">HARBOR AT GOLDEN HOUR</text>
+    <text x="0" y="12" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#c8a252" letter-spacing="3">GALLERY OF MOMENTS · OIL III</text>
+  </g>
+</svg>

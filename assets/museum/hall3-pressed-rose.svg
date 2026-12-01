@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#362318"/>
+      <stop offset="100%" stop-color="#1c110b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#fff7e2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="12" r="0.9" fill="#000000" opacity="0.04"/>
+      <circle cx="29" cy="27" r="0.8" fill="#ffffff" opacity="0.04"/>
+      <circle cx="19" cy="34" r="0.7" fill="#000000" opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect width="800" height="600" fill="url(#grain)"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#c8a252" stroke-width="3" opacity="0.85"/>
+  <rect x="34" y="34" width="732" height="532" fill="none" stroke="#c8a252" stroke-width="1" opacity="0.5"/>
+  
+    <rect x="200" y="78" width="400" height="404" fill="#f2e7cf" stroke="#a68346" stroke-width="3"/>
+    <path d="M402 420 Q395 330 404 235" fill="none" stroke="#48633e" stroke-width="5"/>
+    <path d="M400 345 Q350 322 330 348 Q365 368 400 345 Z" fill="#5e7d52"/>
+    <path d="M402 310 Q458 286 474 316 Q438 336 402 310 Z" fill="#4f6c45"/>
+    <circle cx="405" cy="195" r="52" fill="#9c2d3d" opacity="0.92"/>
+    <circle cx="388" cy="190" r="34" fill="#b94253" opacity="0.9"/>
+    <circle cx="418" cy="198" r="30" fill="#cf5d6e" opacity="0.88"/>
+    <circle cx="404" cy="192" r="16" fill="#741a27"/>
+    <rect x="330" y="438" width="140" height="22" fill="#e2d1b2" stroke="#967744"/>
+  
+  <g transform="translate(400, 526)">
+    <rect x="-210" y="-26" width="420" height="44" rx="4" fill="#17120e" fill-opacity="0.72" stroke="#c8a252" stroke-width="1"/>
+    <text x="0" y="-7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#f7ebd2" letter-spacing="2">BOTANICAL SPECIMEN NO. 14</text>
+    <text x="0" y="12" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#c8a252" letter-spacing="3">HALL OF LITTLE THINGS · CASE II</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c3558"/>
+      <stop offset="55%" stop-color="#c46b57"/>
+      <stop offset="100%" stop-color="#f7ca7c"/>
+    </linearGradient>
+    <linearGradient id="sea1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e59a5d"/>
+      <stop offset="100%" stop-color="#26374f"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="460" fill="url(#sky1)"/>
+  <rect y="460" width="960" height="260" fill="url(#sea1)"/>
+  <circle cx="660" cy="240" r="95" fill="#fff1c4" opacity="0.92"/>
+  <circle cx="660" cy="240" r="145" fill="#ffe194" opacity="0.25"/>
+  <path d="M0 460 Q180 350 350 430 T640 460 Z" fill="#462d38"/>
+  <path d="M120 720 L120 260 A160 160 0 0 1 440 260 L440 720 L380 720 L380 265 A100 100 0 0 0 180 265 L180 720 Z" fill="#efe2c9" stroke="#9d7b46" stroke-width="6"/>
+  <circle cx="280" cy="495" r="24" fill="#d9a148"/>
+  <rect x="705" y="130" width="26" height="330" fill="#2c1d1a"/>
+  <path d="M740 420 L890 420 L860 320 L765 320 Z" fill="#9c2c3f"/>
+  <polygon points="780,320 820,175 860,320" fill="#fbf3e1"/>
+  <path d="M510 535 Q660 535 790 535 M565 575 Q660 575 745 575 M605 615 Q660 615 710 615" stroke="#ffd88d" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="150" cy="110" r="4" fill="#fff7dc"/><circle cx="220" cy="70" r="3" fill="#fff7dc"/><circle cx="810" cy="95" r="4" fill="#fff7dc"/>
+</svg>

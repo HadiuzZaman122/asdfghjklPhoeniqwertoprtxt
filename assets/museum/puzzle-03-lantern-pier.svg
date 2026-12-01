@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141a33"/>
+      <stop offset="100%" stop-color="#4e2636"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="450" fill="url(#sky3)"/>
+  <rect y="450" width="960" height="270" fill="#1d2c40"/>
+  <path d="M180 140 A65 65 0 1 0 265 225 A52 52 0 1 1 180 140 Z" fill="#fff2c9"/>
+  <polygon points="0,450 280,310 520,450" fill="#1a1c2e"/>
+  <polygon points="410,450 710,275 960,450" fill="#23243b"/>
+  <polygon points="80,620 420,450 560,450 880,620" fill="#5e3d28"/>
+  <rect x="440" y="210" width="16" height="240" fill="#2b1b15"/>
+  <polygon points="412,210 484,210 498,295 398,295" fill="#d9a148" stroke="#fff2cf" stroke-width="4"/>
+  <circle cx="448" cy="252" r="90" fill="#ffd578" opacity="0.28"/>
+  <circle cx="715" cy="545" r="36" fill="#ffca6d"/>
+  <ellipse cx="448" cy="540" rx="185" ry="26" fill="#ffd98a" opacity="0.4"/>
+  <circle cx="620" cy="110" r="4" fill="#fff8de"/><circle cx="760" cy="160" r="5" fill="#fff8de"/><circle cx="380" cy="85" r="3" fill="#fff8de"/>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" width="640" height="460">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f5ee"/>
+      <stop offset="100%" stop-color="#e9edf2"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="460" fill="url(#bg3)"/>
+  <rect x="20" y="20" width="600" height="420" fill="none" stroke="#254c73" stroke-width="2" opacity="0.45"/>
+  <rect x="28" y="28" width="584" height="404" fill="none" stroke="#b09b70" stroke-width="1"/>
+  <text x="320" y="56" font-family="Georgia, serif" font-size="17" letter-spacing="3" fill="#1b3957" text-anchor="middle" font-weight="bold">PLATE III — LINEAGE OF HEALING &amp; CLINICAL SCIENCE</text>
+  <line x1="140" y1="67" x2="500" y2="67" stroke="#2b5a84" stroke-width="1.2"/>
+
+  <!-- Central Rod of Asclepius Emblem -->
+  <g transform="translate(320, 215)">
+    <circle cx="0" cy="-10" r="88" fill="#edf2f7" stroke="#2b5a84" stroke-width="1.5"/>
+    <circle cx="0" cy="-10" r="78" fill="none" stroke="#b09b70" stroke-width="1" stroke-dasharray="4 3"/>
+    <!-- Staff -->
+    <line x1="0" y1="-88" x2="0" y2="70" stroke="#7c633b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="0" cy="-90" r="7" fill="#a2834f"/>
+    <!-- Coiled Serpent -->
+    <path d="M-10,-72 C-28,-58 26,-42 -22,-22 C-32,-8 28,6 -16,24 C-24,36 18,48 -2,58" fill="none" stroke="#254c73" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="-13" cy="-73" r="5" fill="#193b5c"/>
+  </g>
+
+  <!-- Four Corner Honour Medallions -->
+  <g font-family="Georgia, serif" text-anchor="middle">
+    <rect x="52" y="102" width="160" height="92" rx="8" fill="#ffffff" stroke="#8aa0b8" stroke-width="1.2"/>
+    <text x="132" y="132" font-size="13" fill="#1b3957" font-weight="bold">SUSHRUTA</text>
+    <text x="132" y="152" font-size="10.5" fill="#466280">Father of Indian Surgery</text>
+    <text x="132" y="170" font-size="9.5" fill="#6b8096">Rhinoplasty &amp; Susruta Samhita</text>
+
+    <rect x="428" y="102" width="160" height="92" rx="8" fill="#ffffff" stroke="#8aa0b8" stroke-width="1.2"/>
+    <text x="508" y="132" font-size="13" fill="#1b3957" font-weight="bold">CHARAKA</text>
+    <text x="508" y="152" font-size="10.5" fill="#466280">Classical Internal Medicine</text>
+    <text x="508" y="170" font-size="9.5" fill="#6b8096">Preventive &amp; Clinical Diagnostics</text>
+
+    <rect x="52" y="246" width="160" height="92" rx="8" fill="#ffffff" stroke="#8aa0b8" stroke-width="1.2"/>
+    <text x="132" y="276" font-size="13" fill="#1b3957" font-weight="bold">HIPPOCRATES</text>
+    <text x="132" y="296" font-size="10.5" fill="#466280">Bedside Observation</text>
+    <text x="132" y="314" font-size="9.5" fill="#6b8096">Primum Non Nocere Oath</text>
+
+    <rect x="428" y="246" width="160" height="92" rx="8" fill="#ffffff" stroke="#8aa0b8" stroke-width="1.2"/>
+    <text x="508" y="276" font-size="13" fill="#1b3957" font-weight="bold">OSLER &amp; JENNER</text>
+    <text x="508" y="296" font-size="10.5" fill="#466280">Clinical Ward &amp; Vaccine Science</text>
+    <text x="508" y="314" font-size="9.5" fill="#6b8096">Evidence-Based Modern Practice</text>
+  </g>
+
+  <text x="320" y="380" font-family="Georgia, serif" font-size="12" fill="#2c4b6e" text-anchor="middle" font-style="italic">"Wherever the art of Medicine is loved, there is also a love of Humanity."</text>
+  <text x="320" y="410" font-family="Georgia, serif" font-size="11" letter-spacing="1.5" fill="#466280" text-anchor="middle">NMC COMPETENCY &amp; MEDICAL HERITAGE GALLERY</text>
+</svg>

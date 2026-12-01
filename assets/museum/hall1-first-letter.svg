@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e6d9be"/>
+      <stop offset="100%" stop-color="#bfa982"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#fff7e2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="12" r="0.9" fill="#000000" opacity="0.04"/>
+      <circle cx="29" cy="27" r="0.8" fill="#ffffff" opacity="0.04"/>
+      <circle cx="19" cy="34" r="0.7" fill="#000000" opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect width="800" height="600" fill="url(#grain)"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#c8a252" stroke-width="3" opacity="0.85"/>
+  <rect x="34" y="34" width="732" height="532" fill="none" stroke="#c8a252" stroke-width="1" opacity="0.5"/>
+  
+    <rect x="215" y="88" width="370" height="392" rx="6" fill="#fcf7eb" stroke="#9d7f4e" stroke-width="2"/>
+    <path d="M250 140 L550 140 M250 175 L540 175 M250 210 L545 210 M250 245 L510 245 M250 280 L545 280 M250 315 L530 315 M250 350 L490 350" stroke="#7d6447" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
+    <path d="M255 138 Q290 120 330 138 T405 138 T480 138" fill="none" stroke="#4d3221" stroke-width="2.5"/>
+    <path d="M255 173 Q305 158 345 174 T435 172 T520 175" fill="none" stroke="#4d3221" stroke-width="2"/>
+    <circle cx="512" cy="408" r="30" fill="#8f2430" stroke="#5b121b" stroke-width="3"/>
+    <path d="M512 396 C504 388 492 396 498 408 C504 418 512 424 512 424 C512 424 520 418 526 408 C532 396 520 388 512 396 Z" fill="#c76670"/>
+  
+  <g transform="translate(400, 526)">
+    <rect x="-210" y="-26" width="420" height="44" rx="4" fill="#17120e" fill-opacity="0.72" stroke="#c8a252" stroke-width="1"/>
+    <text x="0" y="-7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#f7ebd2" letter-spacing="2">UNSENT OPENING PAGE</text>
+    <text x="0" y="12" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#c8a252" letter-spacing="3">HALL OF FIRSTS · MANUSCRIPT IV</text>
+  </g>
+</svg>

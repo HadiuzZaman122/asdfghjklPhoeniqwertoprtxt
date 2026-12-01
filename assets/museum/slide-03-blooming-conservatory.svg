@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d1a24"/>
+      <stop offset="100%" stop-color="#160b11"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#fff7e2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="12" r="0.9" fill="#000000" opacity="0.04"/>
+      <circle cx="29" cy="27" r="0.8" fill="#ffffff" opacity="0.04"/>
+      <circle cx="19" cy="34" r="0.7" fill="#000000" opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect width="800" height="600" fill="url(#grain)"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#e0ba6c" stroke-width="3" opacity="0.85"/>
+  <rect x="34" y="34" width="732" height="532" fill="none" stroke="#e0ba6c" stroke-width="1" opacity="0.5"/>
+  
+    <circle cx="330" cy="245" r="65" fill="#a83549" opacity="0.88"/>
+    <circle cx="465" cy="230" r="72" fill="#bf485c" opacity="0.88"/>
+    <circle cx="400" cy="300" r="68" fill="#8f2436" opacity="0.92"/>
+    <circle cx="330" cy="245" r="28" fill="#d96b7e"/><circle cx="465" cy="230" r="30" fill="#e88798"/>
+    <circle cx="400" cy="300" r="26" fill="#c94b60"/>
+    <ellipse cx="265" cy="335" rx="45" ry="20" transform="rotate(-25 265 335)" fill="#4e6f52"/>
+    <ellipse cx="520" cy="325" rx="48" ry="20" transform="rotate(28 520 325)" fill="#4e6f52"/>
+  
+  <g transform="translate(400, 526)">
+    <rect x="-210" y="-26" width="420" height="44" rx="4" fill="#17120e" fill-opacity="0.72" stroke="#e0ba6c" stroke-width="1"/>
+    <text x="0" y="-7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#f7ebd2" letter-spacing="2">ROSES OF QUIET MORNINGS</text>
+    <text x="0" y="12" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#e0ba6c" letter-spacing="3">SECRET GALLERY · PLATE III</text>
+  </g>
+</svg>

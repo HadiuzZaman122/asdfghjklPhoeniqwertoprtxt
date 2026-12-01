@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4ead4"/>
+      <stop offset="100%" stop-color="#cfb37c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#fff7e2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="12" r="0.9" fill="#000000" opacity="0.04"/>
+      <circle cx="29" cy="27" r="0.8" fill="#ffffff" opacity="0.04"/>
+      <circle cx="19" cy="34" r="0.7" fill="#000000" opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <rect width="800" height="600" fill="url(#grain)"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#c8a252" stroke-width="3" opacity="0.85"/>
+  <rect x="34" y="34" width="732" height="532" fill="none" stroke="#c8a252" stroke-width="1" opacity="0.5"/>
+  
+    <path d="M310 385 Q400 355 490 385 L440 420 L360 420 Z" fill="#c8a252"/>
+    <rect x="330" y="255" width="26" height="125" fill="#fffdf6" stroke="#b9934c" stroke-width="2"/>
+    <rect x="444" y="255" width="26" height="125" fill="#fffdf6" stroke="#b9934c" stroke-width="2"/>
+    <path d="M343 188 C362 214 360 245 343 248 C326 245 324 214 343 188 Z" fill="#f39c38"/>
+    <path d="M457 188 C476 214 474 245 457 248 C440 245 438 214 457 188 Z" fill="#f39c38"/>
+    <circle cx="343" cy="215" r="46" fill="#ffd98a" opacity="0.32"/>
+    <circle cx="457" cy="215" r="46" fill="#ffd98a" opacity="0.32"/>
+  
+  <g transform="translate(400, 526)">
+    <rect x="-210" y="-26" width="420" height="44" rx="4" fill="#17120e" fill-opacity="0.72" stroke="#c8a252" stroke-width="1"/>
+    <text x="0" y="-7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#f7ebd2" letter-spacing="2">TWIN CANDELABRA STUDY</text>
+    <text x="0" y="12" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#c8a252" letter-spacing="3">FINAL EXHIBITION · WORK II</text>
+  </g>
+</svg>

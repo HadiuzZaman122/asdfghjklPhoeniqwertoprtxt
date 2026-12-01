@@ -19,6 +19,25 @@
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlPage = parseInt(params.get('page'), 10);
+        var hashMatch = (window.location.hash || '').match(/page[=-]?(\d+)/i);
+        var hashPage = hashMatch ? parseInt(hashMatch[1], 10) : NaN;
+        var savedPage = parseInt(sessionStorage.getItem('currentPage'), 10);
+        var target = !isNaN(urlPage) ? urlPage : (!isNaN(hashPage) ? hashPage : savedPage);
+        if (isNaN(target) || target === 0) {
+          document.documentElement.classList.add('opening-ascii-active');
+        } else if (target === 9) {
+          document.documentElement.classList.add('museum-active');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('opening-ascii-active');
+      }
+    })();
+  </script>
 </head>
 
 <body class="scrapbook-page proposal-mode">
@@ -290,6 +309,9 @@
 
   <!-- Side Page Dot Indicator (For Direct Slide Navigation) -->
   <nav class="side-page-nav" id="side-page-nav" aria-label="Storybook page navigation">
+    <button class="page-dot" data-page-idx="0" title="Opening: A Moment" aria-label="Opening: A Moment">
+      <span class="dot-label">00 / A Moment</span>
+    </button>
     <button class="page-dot active" data-page-idx="1" title="Page 1: Prologue" aria-label="Page 1: Prologue">
       <span class="dot-label">01 / Prologue</span>
     </button>
@@ -315,6 +337,10 @@
     <button class="page-dot" data-page-idx="8" title="Page 8: Our Days Together" aria-label="Page 8: Our Days Together"
       id="dot-days-together">
       <span class="dot-label">08 / Days Together</span>
+    </button>
+    <button class="page-dot" data-page-idx="9" title="Page 9: The Museum" aria-label="Page 9: The Museum"
+      id="dot-museum">
+      <span class="dot-label">09 / The Museum</span>
     </button>
   </nav>
 
@@ -344,6 +370,14 @@
       <div class="popover-rule" aria-hidden="true"></div>
 
       <nav class="journey-menu-list">
+        <button class="journey-menu-item" data-jump-page="0">
+          <span class="item-num">00</span>
+          <div class="item-info">
+            <span class="item-name">A Moment</span>
+            <span class="item-desc">Living digital light opening</span>
+          </div>
+        </button>
+
         <button class="journey-menu-item" data-jump-page="1">
           <span class="item-num">01</span>
           <div class="item-info">
@@ -412,6 +446,14 @@
             <span class="item-desc">And the story keeps going... ❤️</span>
           </div>
         </button>
+
+        <button class="journey-menu-item" data-jump-page="9">
+          <span class="item-num">09</span>
+          <div class="item-info">
+            <span class="item-name">The Museum</span>
+            <span class="item-desc">Explore the 3D Museum &amp; Secret Sanctuary 🏛️</span>
+          </div>
+        </button>
       </nav>
 
       <div class="popover-footer">
@@ -428,10 +470,25 @@
   <main class="story-app-container" id="story-app">
 
     <!-- ================================================================ -->
+    <!-- PAGE 0: LIVING ASCII-ART OPENING EXPERIENCE                      -->
+    <!-- Pure black background, automatic formation, interactive after     -->
+    <!-- ================================================================ -->
+    <section class="story-page opening-ascii-page active" id="page-0" data-page="0" data-chapter="00 / A MOMENT"
+      data-bg="#000000">
+      <canvas id="opening-ascii-canvas" class="opening-ascii-canvas"
+        aria-label="2 by 2 living ASCII artwork of four photographs forming the message: In a world full of moments, this is my favourite one."></canvas>
+      <button class="opening-ascii-continue btn-nav-action" id="btn-opening-continue" data-next-page="1"
+        aria-label="Continue to the story">
+        <span class="opening-ascii-continue-text">Continue</span>
+        <span class="opening-ascii-continue-arrow" aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <!-- ================================================================ -->
     <!-- PAGE 1: INTRODUCTION (PROLOGUE)                                  -->
     <!-- Full-screen slide, pastel background, "Begin" button             -->
     <!-- ================================================================ -->
-    <section class="story-page active" id="page-1" data-page="1" data-chapter="PROLOGUE" data-bg="#fdf5f6">
+    <section class="story-page" id="page-1" data-page="1" data-chapter="PROLOGUE" data-bg="#fdf5f6">
       <div class="page-ambient-glow glow-pink" aria-hidden="true"></div>
 
       <div class="container slide-inner page-content">
@@ -1171,10 +1228,14 @@
         </div>
 
         <div class="together-actions-row">
-          <button class="btn-primary-pill btn-large-gold btn-nav-action" id="btn-together-story" data-next-page="5">
+          <button class="btn-primary-pill btn-large-gold btn-nav-action" id="btn-together-museum" data-next-page="9">
             <span class="btn-shimmer" aria-hidden="true"></span>
-            <span class="btn-text">REVISIT OUR STORY</span>
+            <span class="btn-text">ENTER THE MUSEUM</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button class="btn-ghost-action btn-nav-action" id="btn-together-story" data-next-page="5">
+            <span>Revisit Our Story</span>
           </button>
 
           <button class="btn-ghost-action btn-nav-action" id="btn-together-celebration" data-next-page="7">
@@ -1191,6 +1252,13 @@
         </div>
 
       </div>
+    </section>
+
+    <!-- ========================================================================
+         PAGE 9: THE MUSEUM - IMMERSIVE 3D INTERACTIVE EXPERIENCE (FINAL PAGE)
+         ======================================================================== -->
+    <section class="story-page page-museum" id="page-9" data-page="9" data-bg="#17120e" data-chapter="IX · The Museum">
+      <div id="museum-page-root" class="museum-page-root"></div>
     </section>
 
   </main>
@@ -1210,7 +1278,31 @@
 
   <!-- 1. Load memories.js first -->
   <script src="memories.js"></script>
-  <!-- 2. Load script.js second -->
+  <!-- 2. Load Living ASCII-Art Opening Engine -->
+  <script src="opening-ascii.js"></script>
+  <!-- 3. Load Museum 3D Experience Modules -->
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="museum-points.js"></script>
+  <script src="museum-exhibits.js"></script>
+  <script src="museum-quiz.js"></script>
+  <script src="museum-puzzles.js"></script>
+  <script src="medical-questions/medical-subjects.js"></script>
+  <script src="medical-questions/medical-exam-config.js"></script>
+  <script src="medical-questions/medical-questions-year1.js"></script>
+  <script src="medical-questions/medical-questions-year2.js"></script>
+  <script src="medical-questions/medical-questions-year3.js"></script>
+  <script src="medical-questions/medical-questions-year4.js"></script>
+  <script src="medical-questions/medical-fillblanks-year1.js"></script>
+  <script src="medical-questions/medical-fillblanks-year2.js"></script>
+  <script src="medical-answer-evaluator.js"></script>
+  <script src="medical-exam-engine.js"></script>
+  <script src="museum-state.js"></script>
+  <script src="museum-audio.js"></script>
+  <script src="museum-world.js"></script>
+  <script src="museum-controls.js"></script>
+  <script src="museum-ui.js"></script>
+  <script src="museum.js"></script>
+  <!-- 4. Load script.js -->
   <script src="script.js"></script>
 </body>
 

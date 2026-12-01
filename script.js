@@ -74,7 +74,7 @@ function resolveSupabasePhotoUrl(photoPath) {
   'use strict';
 
   // --- STATE ---
-  let currentPage = 1;
+  let currentPage = 0;
   let noClickCount = 0;
   let isTransitioning = false;
 
@@ -129,11 +129,35 @@ function resolveSupabasePhotoUrl(photoPath) {
 
   function showPage(pageNumber, isInitial = false) {
     const targetIdx = parseInt(pageNumber, 10);
-    if (isNaN(targetIdx) || targetIdx < 1 || targetIdx > pages.length) return;
-    if (!isInitial && targetIdx === currentPage && pages[targetIdx - 1].classList.contains('active')) return;
+    if (isNaN(targetIdx)) return;
+
+    const targetPageEl = Array.from(pages).find(
+      (p) => parseInt(p.getAttribute('data-page'), 10) === targetIdx
+    );
+    if (!targetPageEl) return;
+    if (!isInitial && targetIdx === currentPage && targetPageEl.classList.contains('active')) return;
 
     isTransitioning = true;
     currentPage = targetIdx;
+
+    // Toggle pure-black opening mode (Page 0) & immersive 3D museum mode (Page 9)
+    const isOpeningAscii = targetIdx === 0;
+    const isMuseum = targetIdx === 9;
+    document.documentElement.classList.toggle('opening-ascii-active', isOpeningAscii);
+    document.documentElement.classList.toggle('museum-active', isMuseum);
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute(
+        'content',
+        isOpeningAscii ? '#000000' : isMuseum ? '#17120e' : '#fdf5f6'
+      );
+    }
+    if (window.OpeningAsciiArt && !isOpeningAscii) {
+      window.OpeningAsciiArt.pause();
+    }
+    if (window.MuseumApp && !isMuseum) {
+      window.MuseumApp.leave();
+    }
 
     // Persist current active page into sessionStorage
     try {
@@ -186,6 +210,14 @@ function resolveSupabasePhotoUrl(photoPath) {
       }
     });
 
+    // Activate canvas/WebGL experiences after target section becomes visible/sized
+    if (window.OpeningAsciiArt && isOpeningAscii) {
+      window.OpeningAsciiArt.start(!isInitial);
+    }
+    if (window.MuseumApp && isMuseum) {
+      window.MuseumApp.enter();
+    }
+
     // Update side navigation dots
     pageDots.forEach((dot) => {
       const dotIdx = parseInt(dot.getAttribute('data-page-idx'), 10);
@@ -198,6 +230,11 @@ function resolveSupabasePhotoUrl(photoPath) {
     setTimeout(() => {
       isTransitioning = false;
     }, 600);
+  }
+
+  // Expose SPA navigation helper cleanly for external modules (e.g., Museum)
+  if (typeof window !== 'undefined') {
+    window.showPage = showPage;
   }
 
   // Preserve scroll position within Our Story (Page 5)
@@ -263,14 +300,14 @@ function resolveSupabasePhotoUrl(photoPath) {
   }, { passive: true });
 
   document.addEventListener('touchend', (e) => {
-    if (isTransitioning || currentPage === 5) return; // Ignore swipe inside scrollable Our Story page
+    if (isTransitioning || currentPage === 0 || currentPage === 5 || currentPage === 9) return; // Ignore swipe on interactive ASCII opening, scrollable Our Story page & 3D Museum look swipe
     if (e.changedTouches && e.changedTouches.length === 1) {
       const deltaX = e.changedTouches[0].clientX - touchStartX;
       const deltaY = e.changedTouches[0].clientY - touchStartY;
 
       // Check horizontal swipe with low vertical movement
       if (Math.abs(deltaX) > 65 && Math.abs(deltaY) < 50) {
-        if (deltaX < 0 && currentPage < pages.length) {
+        if (deltaX < 0 && currentPage < 9) {
           // Swipe Left -> Next Slide
           showPage(currentPage + 1);
         } else if (deltaX > 0 && currentPage > 1) {
@@ -576,7 +613,11 @@ function resolveSupabasePhotoUrl(photoPath) {
     // MAIN BACKGROUND RENDERING LOOP
     // ------------------------------------------------------------------------
     function renderWorld() {
-      if (!isTabVisible) {
+      if (
+        !isTabVisible ||
+        document.documentElement.classList.contains('opening-ascii-active') ||
+        document.documentElement.classList.contains('museum-active')
+      ) {
         requestAnimationFrame(renderWorld);
         return;
       }
@@ -1657,7 +1698,11 @@ function resolveSupabasePhotoUrl(photoPath) {
     // Strictly upper-region decorative floating objects (clean lower area)
     // ------------------------------------------------------------------------
     function renderAtmosphere() {
-      if (!isTabVisible) {
+      if (
+        !isTabVisible ||
+        document.documentElement.classList.contains('opening-ascii-active') ||
+        document.documentElement.classList.contains('museum-active')
+      ) {
         requestAnimationFrame(renderAtmosphere);
         return;
       }
@@ -2460,6 +2505,9 @@ function resolveSupabasePhotoUrl(photoPath) {
     });
   }
 
+  // Capture hash before cleaning URL so direct page hash links (#page=9, etc.) still work
+  const initialLocationHash = (typeof window !== 'undefined' && window.location.hash) ? window.location.hash : '';
+
   // Disable automatic browser window scroll restoration so custom slide transitions work cleanly
   if (typeof window !== 'undefined') {
     if (window.history && window.history.scrollRestoration) {
@@ -2701,19 +2749,20 @@ function resolveSupabasePhotoUrl(photoPath) {
     initDaysTogetherCounter();
 
     // Check saved page in URL params or sessionStorage
-    let initialPage = 1;
+    const maxPageIdx = 9;
+    let initialPage = 0;
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const urlPage = parseInt(urlParams.get('page'), 10);
-      const hashMatch = window.location.hash.match(/page[=-]?(\d+)/i);
-      const hashPage = hashMatch ? parseInt(hashMatch[1], 10) : null;
+      const hashMatch = (initialLocationHash || window.location.hash).match(/page[=-]?(\d+)/i);
+      const hashPage = hashMatch ? parseInt(hashMatch[1], 10) : NaN;
       const savedPage = parseInt(sessionStorage.getItem('currentPage'), 10);
 
-      if (!isNaN(urlPage) && urlPage >= 1 && urlPage <= pages.length) {
+      if (!isNaN(urlPage) && urlPage >= 0 && urlPage <= maxPageIdx) {
         initialPage = urlPage;
-      } else if (hashPage && hashPage >= 1 && hashPage <= pages.length) {
+      } else if (!isNaN(hashPage) && hashPage >= 0 && hashPage <= maxPageIdx) {
         initialPage = hashPage;
-      } else if (!isNaN(savedPage) && savedPage >= 1 && savedPage <= pages.length) {
+      } else if (!isNaN(savedPage) && savedPage >= 0 && savedPage <= maxPageIdx) {
         initialPage = savedPage;
       }
     } catch (e) { }
@@ -2732,9 +2781,9 @@ function resolveSupabasePhotoUrl(photoPath) {
       savedPage = sessionStorage.getItem('currentPage');
     } catch (err) { }
 
-    if (savedPage) {
+    if (savedPage !== null) {
       const parsed = parseInt(savedPage, 10);
-      if (!isNaN(parsed) && parsed >= 1 && parsed <= pages.length) {
+      if (!isNaN(parsed) && parsed >= 0 && parsed <= 9) {
         showPage(parsed, true);
         if (parsed === 5) {
           restoreStoryScroll();
